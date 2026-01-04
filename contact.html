@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Book a Boost — NYC Street Boost</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="NYC Street Boost logo" />
+        <div>
+          <div style="font-size:15px; font-weight:900; letter-spacing:.2px">NYC Street Boost</div>
+          <span>Street teams that drive walk-ins</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="services.html">Services</a>
+        <a href="results.html">Results</a>
+        <a href="allstars.html">Allstars</a>
+        <a href="contact.html" class="nav-cta">Book a Boost</a>
+      </div>
+    </div>
+  </div>
+</div>
+  
+<div class="section">
+  <div class="container">
+    <h2>Book a Boost</h2>
+    <p>Send the details and we’ll recommend crew size + timing. If you have an offer and a target customer, we can move fast.</p>
+
+    <div class="grid-2">
+      <div class="card pad">
+        <h3>Quick request</h3>
+        <form class="form" id="boostForm">
+          <input class="input" name="business" placeholder="Business name" required/>
+          <input class="input" name="location" placeholder="Address / neighborhood" required/>
+          <input class="input" name="date" placeholder="Date(s) + time window" required/>
+          <input class="input" name="offer" placeholder="Your offer (ex: 20% off, free sample, etc.)" required/>
+          <textarea name="notes" placeholder="Anything else (capacity, busiest hours, goals)"></textarea>
+          <button class="btn primary" type="submit">Send request</button>
+          <div class="note">This form opens your email app. If you want an embedded form, connect Formspree or your CRM.</div>
+        </form>
+      </div>
+
+      <div class="card pad">
+        <h3>What to include</h3>
+        <p>Best offer, busy hours, average ticket size, and what “success” looks like. We’ll advise on staffing and where the team should stand for maximum conversion.</p>
+        <div class="hr"></div>
+        <h3>Direct email</h3>
+        <p><a href="mailto:book@nycstreetboost.com?subject=Book%20a%20Boost">book@nycstreetboost.com</a> (replace with your real email)</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('boostForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const data = new FormData(form);
+    const subject = encodeURIComponent('Book a Boost — ' + (data.get('business') || 'NYC Street Boost'));
+    const body = encodeURIComponent(
+      'Business: ' + (data.get('business')||'') + '\n' +
+      'Location: ' + (data.get('location')||'') + '\n' +
+      'Date/Time: ' + (data.get('date')||'') + '\n' +
+      'Offer: ' + (data.get('offer')||'') + '\n\n' +
+      'Notes: ' + (data.get('notes')||'')
+    );
+    window.location.href = 'mailto:book@nycstreetboost.com?subject=' + subject + '&body=' + body;
+  });
+</script>
+
+  <div class="footer">
+  <div class="container">
+    NYC Street Boost — NYC street teams for local businesses. <br/>
+    <span style="color:#7f7f7f">Performance varies by location, offer, and store execution. Any percentage figures are goals and/or examples, not guarantees.</span>
+  </div>
+</div>
+</body>
+</html>
